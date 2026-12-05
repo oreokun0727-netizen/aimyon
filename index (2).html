@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171329">
+<title>あいみょんイントロ王決定戦</title>
+<style>
+:root{--bg:#171329;--panel:#211b3b;--panel2:#2c2450;--pink:#ff6b9d;--yellow:#ffd166;--mint:#75e0c1;--text:#fff;--muted:#c8c1dc;--danger:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#49305f 0,transparent 35%),linear-gradient(145deg,#171329,#10101e);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:14px;padding:13px 18px;font-weight:800;transition:.15s}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{width:min(920px,94%);margin:auto;padding:24px 0 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}.brand{font-size:14px;color:var(--muted);font-weight:800;letter-spacing:.12em}.pill{background:#ffffff14;border:1px solid #ffffff25;padding:8px 12px;border-radius:99px;font-size:12px;color:var(--muted)}
+.hero{text-align:center;padding:28px 12px 30px}.eyebrow{color:var(--yellow);font-weight:900;letter-spacing:.16em;font-size:12px}.hero h1{font-size:clamp(32px,7vw,62px);line-height:1.08;margin:12px 0}.hero h1 span{color:var(--pink)}.hero p{color:var(--muted);line-height:1.8;margin:12px auto;max-width:560px}
+.card{background:linear-gradient(160deg,#2b2448,#211b39);border:1px solid #ffffff1b;border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 55px #0004}
+.center{text-align:center}.field{display:block;text-align:left;color:var(--muted);font-size:13px;font-weight:700;margin:16px 0 7px}.text-input{width:100%;padding:14px 15px;border:1px solid #ffffff30;border-radius:13px;background:#151226;color:white;outline:none}.text-input:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ff6b9d25}
+.primary{background:linear-gradient(100deg,#ff6b9d,#ff8a75);color:#28142a;box-shadow:0 8px 24px #ff6b9d30}.secondary{background:#ffffff13;color:white;border:1px solid #ffffff2a}.small{padding:9px 12px;font-size:12px}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.hidden{display:none!important}.stats{display:flex;justify-content:space-between;gap:10px;margin-bottom:15px}.stat{background:#ffffff10;border-radius:13px;padding:10px 14px;font-weight:800;font-size:14px}.progress{height:9px;background:#ffffff18;border-radius:99px;overflow:hidden;margin:12px 0 22px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--yellow));transition:width .25s}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:10px}.qnum{color:var(--yellow);font-weight:900}.timer{font-size:22px;font-weight:1000}.timer.warn{color:var(--danger)}.question{font-size:clamp(21px,4vw,30px);text-align:center;margin:20px 0}.audio-box{background:#171329;border:1px solid #ffffff20;border-radius:18px;padding:16px;margin:18px 0;text-align:center}.audio-box p{color:var(--muted);font-size:13px;margin:0 0 12px}.audio-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#090812}.audio-placeholder{padding:28px 12px;color:var(--muted);font-size:14px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{min-height:76px;text-align:left;color:white;border:2px solid #ffffff18;background:#ffffff0c;border-radius:17px;padding:14px;display:flex;align-items:center;gap:12px}.answer:hover{background:#ffffff18;border-color:#ffffff50}.answer .letter{width:32px;height:32px;display:grid;place-items:center;background:#ffffff18;border-radius:10px;flex:none}.answer.correct{background:#1c8c6a55;border-color:var(--mint)}.answer.wrong{background:#b83d5555;border-color:var(--danger)}.feedback{margin-top:18px;padding:15px;border-radius:15px;text-align:center;font-weight:800}.good{background:#75e0c122;color:var(--mint)}.bad{background:#ff6b6b22;color:#ff9b9b}
+.result-score{font-size:clamp(50px,12vw,86px);font-weight:1000;color:var(--yellow);line-height:1}.result-title{font-size:28px;font-weight:900;margin:8px}.review{display:grid;gap:8px;margin-top:18px;text-align:left}.review-item{padding:12px;border-radius:12px;background:#ffffff0c;display:flex;justify-content:space-between;gap:10px;font-size:14px}.muted{color:var(--muted)}.settings-list{display:grid;gap:12px;margin-top:15px}.setting-row{background:#ffffff0b;padding:13px;border-radius:14px}.setting-row strong{display:block;margin-bottom:8px}.setting-row input{margin-top:0}.notice{font-size:12px;color:var(--muted);line-height:1.7;margin-top:14px}
+footer{text-align:center;color:#9f97b8;font-size:12px;margin-top:24px}
+@media(max-width:600px){.answers{grid-template-columns:1fr}.top{align-items:flex-start}.hero{padding-top:15px}.stats{font-size:12px}.stat{padding:9px}.card{border-radius:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><div class="brand">MUSIC QUIZ • SPECIAL EDITION</div><div style="font-weight:900;font-size:18px">あいみょんイントロ王</div></div>
+    <button class="secondary small" id="settingsOpen">⚙ 音源設定</button>
+  </header>
+
+  <main>
+    <section id="home">
+      <div class="hero">
+        <div class="eyebrow">ARE YOU THE INTRO MASTER?</div>
+        <h1>あいみょん<br><span>イントロ王決定戦</span></h1>
+        <p>イントロを聴いて曲名を当てよう！<br>全20問・4択。最後まで正解できるかな？</p>
+      </div>
+      <div class="card center">
+        <div style="font-size:42px">🎧 🎤 🎵</div>
+        <label class="field" for="playerName">プレイヤー名</label>
+        <input class="text-input" id="playerName" maxlength="16" placeholder="名前を入力してね" autocomplete="nickname">
+        <div class="actions"><button class="primary" id="startBtn">クイズスタート！ →</button></div>
+        <p class="notice">※イントロ音源を使う場合は、先に「音源設定」から公式YouTube動画のURLを登録してください。音源なしでもクイズに挑戦できます。</p>
+      </div>
+    </section>
+
+    <section id="quiz" class="hidden">
+      <div class="stats"><div class="stat" id="playerLabel">プレイヤー</div><div class="stat" id="scoreLabel">⭐ 0点</div><div class="stat" id="progressLabel">1 / 20</div></div>
+      <div class="progress"><div class="bar" id="progressBar"></div></div>
+      <div class="card">
+        <div class="qtop"><div class="qnum" id="qNumber">QUESTION 01</div><div class="timer" id="timer">20</div></div>
+        <div class="question">このイントロの曲名は？</div>
+        <div class="audio-box" id="audioBox">
+          <p>🎧 イントロを聴いて答えよう！</p>
+          <div id="audioContent" class="audio-placeholder">この問題の音源はまだ設定されていません</div>
+        </div>
+        <div class="answers" id="answers"></div>
+        <div id="feedback" class="feedback hidden"></div>
+        <div class="actions"><button class="primary hidden" id="nextBtn">次の問題へ →</button></div>
+      </div>
+    </section>
+
+    <section id="result" class="hidden">
+      <div class="card center">
+        <div class="eyebrow">QUIZ COMPLETE!</div>
+        <div class="result-title" id="resultTitle">おつかれさま！</div>
+        <div class="result-score" id="finalScore">0</div><div class="muted">POINTS</div>
+        <p id="resultMessage" class="muted"></p>
+        <div class="review" id="review"></div>
+        <div class="actions"><button class="primary" id="againBtn">もう一度挑戦する</button><button class="secondary" id="homeBtn">トップへ戻る</button></div>
+      </div>
+    </section>
+
+    <section id="settings" class="hidden">
+      <div class="card">
+        <div class="qtop"><div><div class="eyebrow">HOST SETTINGS</div><h2 style="margin:6px 0">🎵 イントロ音源の設定</h2></div><button class="secondary small" id="settingsClose">閉じる</button></div>
+        <p class="muted" style="line-height:1.7;font-size:14px">各曲の公式YouTube動画URLを貼り付けて保存できます。動画はこのページ内に埋め込んで再生します。YouTube側の設定によっては埋め込み再生できない動画もあります。</p>
+        <div class="actions" style="justify-content:flex-start"><button class="secondary small" id="saveSettings">設定を保存</button><button class="secondary small" id="clearSettings">URLをすべて消す</button></div>
+        <div class="settings-list" id="settingsList"></div>
+        <p class="notice">使い方：YouTubeで公式チャンネルの動画を開き、「共有」からURLをコピーして貼り付けます。音源をダウンロードして再配布せず、YouTubeの埋め込み再生を利用してください。設定はこの端末のブラウザに保存されます。</p>
+      </div>
+    </section>
+  </main>
+  <footer>AYM INTRO QUIZ • Fan-made quiz site • あいみょん本人・所属事務所とは関係ありません</footer>
+</div>
+<script>
+const questions = [
+{song:"マリーゴールド",choices:["マリーゴールド","ハルノヒ","裸の心","愛の花"]},
+{song:"君はロックを聴かない",choices:["今夜このまま","君はロックを聴かない","双葉","ハート"]},
+{song:"ハルノヒ",choices:["ハルノヒ","桜が降る夜は","満月の夜なら","初恋が泣いている"]},
+{song:"裸の心",choices:["愛を知るまでは","裸の心","あのね","双葉"]},
+{song:"愛を伝えたいだとか",choices:["愛を伝えたいだとか","生きていたんだよな","愛の花","会いに行くのに"]},
+{song:"今夜このまま",choices:["今夜このまま","ハート","双葉","あのね"]},
+{song:"生きていたんだよな",choices:["さよならの今日に","生きていたんだよな","愛の花","スケッチ"]},
+{song:"空の青さを知る人よ",choices:["空の青さを知る人よ","マリーゴールド","ハルノヒ","桜が降る夜は"]},
+{song:"桜が降る夜は",choices:["桜が降る夜は","満月の夜なら","裸の心","ハート"]},
+{song:"愛を知るまでは",choices:["愛を知るまでは","君はロックを聴かない","初恋が泣いている","双葉"]},
+{song:"満月の夜なら",choices:["満月の夜なら","愛の花","ハート","葵"]},
+{song:"真夏の夜の匂いがする",choices:["真夏の夜の匂いがする","今夜このまま","会いに行くのに","双葉"]},
+{song:"さよならの今日に",choices:["さよならの今日に","愛を知るまでは","ハルノヒ","あのね"]},
+{song:"初恋が泣いている",choices:["初恋が泣いている","裸の心","マリーゴールド","スケッチ"]},
+{song:"愛の花",choices:["愛の花","ハート","双葉","桜が降る夜は"]},
+{song:"双葉",choices:["双葉","葵","鯉","わかってない"]},
+{song:"ハート",choices:["ハート","あのね","ノット・オーケー","愛の花"]},
+{song:"あのね",choices:["あのね","スケッチ","会いに行くのに","リズム64"]},
+{song:"会いに行くのに",choices:["会いに行くのに","桜が降る夜は","初恋が泣いている","愛を知るまでは"]},
+{song:"青春と青春と青春",choices:["青春と青春と青春","ミニスカートとハイライト","葵","鯉"]}
+];
+const $=id=>document.getElementById(id);
+const screens=["home","quiz","result","settings"];
+let index=0,score=0,player="",timeLeft=20,timerId=null,locked=false,history=[];
+let audioUrls=loadUrls();
+function loadUrls(){try{return JSON.parse(localStorage.getItem("aimyonIntroAudio")||"{}")}catch(e){return {}}}
+function show(id){screens.forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo({top:0,behavior:"smooth"})}
+function getVideoId(url){
+  if(!url)return "";
+  try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1).split("/")[0];if(u.hostname.includes("youtube.com")){if(u.searchParams.get("v"))return u.searchParams.get("v");const m=u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/);return m?m[1]:"";}}catch(e){}
+  return "";
+}
+function renderSettings(){
+  $("settingsList").innerHTML="";
+  questions.forEach((q,i)=>{
+    const row=document.createElement("div");row.className="setting-row";
+    const label=document.createElement("strong");label.textContent=`${String(i+1).padStart(2,"0")}｜${q.song}`;
+    const input=document.createElement("input");input.className="text-input";input.type="url";input.placeholder="https://www.youtube.com/watch?v=...";input.value=audioUrls[i]||"";input.dataset.index=i;
+    row.append(label,input);$("settingsList").append(row);
+  });
+}
+function saveAudio(){
+  const next={};
+  document.querySelectorAll("#settingsList input").forEach(input=>{if(input.value.trim())next[input.dataset.index]=input.value.trim()});
+  audioUrls=next;localStorage.setItem("aimyonIntroAudio",JSON.stringify(audioUrls));
+  $("saveSettings").textContent="保存しました ✓";setTimeout(()=>$("saveSettings").textContent="設定を保存",1400);
+}
+function start(){
+  player=$("playerName").value.trim()||"ゲスト";index=0;score=0;history=[];$("playerLabel").textContent="👤 "+player;show("quiz");renderQuestion();
+}
+function renderQuestion(){
+  clearInterval(timerId);locked=false;timeLeft=20;
+  const q=questions[index];$("qNumber").textContent=`QUESTION ${String(index+1).padStart(2,"0")}`;
+  $("progressLabel").textContent=`${index+1} / ${questions.length}`;$("scoreLabel").textContent=`⭐ ${score}点`;$("progressBar").style.width=`${index/questions.length*100}%`;
+  $("timer").textContent=timeLeft;$("timer").classList.remove("warn");$("feedback").classList.add("hidden");$("nextBtn").classList.add("hidden");
+  const id=getVideoId(audioUrls[index]);
+  if(id){$("audioContent").className="";$("audioContent").innerHTML=`<iframe class="audio-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=0&rel=0" title="YouTube audio" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`}
+  else{$("audioContent").className="audio-placeholder";$("audioContent").textContent="この問題の音源はまだ設定されていません"}
+  const area=$("answers");area.innerHTML="";
+  q.choices.forEach((choice,i)=>{const b=document.createElement("button");b.className="answer";b.innerHTML=`<span class="letter">${["A","B","C","D"][i]}</span><span></span>`;b.querySelector("span:last-child").textContent=choice;b.addEventListener("click",()=>answer(i));area.append(b)});
+  timerId=setInterval(()=>{timeLeft--;$("timer").textContent=timeLeft;if(timeLeft<=5)$("timer").classList.add("warn");if(timeLeft<=0)answer(-1)},1000);
+}
+function answer(choice){
+  if(locked)return;locked=true;clearInterval(timerId);
+  const q=questions[index],correct=q.choices.indexOf(q.song),ok=choice===correct;
+  if(ok)score+=1000;
+  history.push({song:q.song,choice:choice<0?"時間切れ":q.choices[choice],ok});
+  [...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});
+  const fb=$("feedback");fb.classList.remove("hidden");fb.className="feedback "+(ok?"good":"bad");fb.textContent=ok?"🎉 正解！ +1000点":`正解は「${q.song}」！`;
+  $("scoreLabel").textContent=`⭐ ${score}点`;$("nextBtn").classList.remove("hidden");$("nextBtn").textContent=index===questions.length-1?"結果を見る →":"次の問題へ →";
+}
+function finish(){
+  $("progressBar").style.width="100%";$("resultTitle").textContent=player+" さんの結果";$("finalScore").textContent=score.toLocaleString();
+  const correct=history.filter(x=>x.ok).length;$("resultMessage").textContent=`20問中 ${correct}問正解！ ${correct>=18?"すごい！イントロ王レベル！":correct>=14?"かなりのあいみょんファン！":correct>=9?"いい感じ！もう一度挑戦！":"ここから目指そう、イントロ王！"}`;
+  $("review").innerHTML="";history.forEach((h,i)=>{const d=document.createElement("div");d.className="review-item";const left=document.createElement("span");left.textContent=`${i+1}. ${h.song}`;const right=document.createElement("strong");right.textContent=h.ok?"⭕ 正解":"❌ "+h.choice;d.append(left,right);$("review").append(d)});show("result");
+}
+$("startBtn").addEventListener("click",start);
+$("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")start()});
+$("nextBtn").addEventListener("click",()=>{if(index===questions.length-1)finish();else{index++;renderQuestion()}});
+$("settingsOpen").addEventListener("click",()=>{renderSettings();show("settings")});
+$("settingsClose").addEventListener("click",()=>show("home"));
+$("saveSettings").addEventListener("click",saveAudio);
+$("clearSettings").addEventListener("click",()=>{if(confirm("登録した音源URLをすべて削除しますか？")){$("settingsList").querySelectorAll("input").forEach(x=>x.value="");saveAudio()}});
+$("againBtn").addEventListener("click",()=>{show("home");$("playerName").value=player});
+$("homeBtn").addEventListener("click",()=>show("home"));
+</script>
+</body>
+</html>
